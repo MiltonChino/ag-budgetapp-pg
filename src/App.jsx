@@ -6,10 +6,19 @@ import TransactionList from './components/TransactionList';
 
 function App() {
   const [transactions, setTransactions] = useState([
-    { id: 1, text: 'Salary', amount: 5000, type: 'income', date: '2023-10-01' },
-    { id: 2, text: 'Rent', amount: 1200, type: 'expense', date: '2023-10-02' },
-    { id: 3, text: 'Groceries', amount: 350, type: 'expense', date: '2023-10-05' },
+    { id: 1, text: 'Salary', amount: 5000, type: 'income', date: '2025-11-01' },
+    { id: 2, text: 'Rent', amount: 1200, type: 'expense', date: '2025-11-02' },
+    { id: 3, text: 'Groceries', amount: 150, type: 'expense', date: '2025-11-03' },
+    { id: 4, text: 'Internet', amount: 60, type: 'expense', date: '2025-11-05' },
+    { id: 5, text: 'Freelance Project', amount: 800, type: 'income', date: '2025-11-10' },
+    { id: 6, text: 'Groceries', amount: 200, type: 'expense', date: '2025-11-12' },
+    { id: 7, text: 'Dining Out', amount: 85, type: 'expense', date: '2025-11-15' },
+    { id: 8, text: 'Transport', amount: 40, type: 'expense', date: '2025-11-18' },
+    { id: 9, text: 'Gym Membership', amount: 50, type: 'expense', date: '2025-11-20' },
+    { id: 10, text: 'Utilities', amount: 120, type: 'expense', date: '2025-11-22' },
   ]);
+
+  const [activeTab, setActiveTab] = useState('dashboard');
 
   const addTransaction = (transaction) => {
     setTransactions([transaction, ...transactions]);
@@ -23,20 +32,34 @@ function App() {
     <div className="App">
       <Navbar />
       <div className="container">
-        <Dashboard transactions={transactions} />
+        <div className="tabs">
+          <button
+            onClick={() => setActiveTab('dashboard')}
+            className={activeTab === 'dashboard' ? 'active' : ''}
+          >
+            Dashboard
+          </button>
+          <button
+            onClick={() => setActiveTab('history')}
+            className={activeTab === 'history' ? 'active' : ''}
+          >
+            History
+          </button>
+        </div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: 'var(--spacing-xl)',
-          alignItems: 'start'
-        }}>
-          <TransactionForm onAddTransaction={addTransaction} />
+        {activeTab === 'dashboard' && (
+          <>
+            <Dashboard transactions={transactions} />
+            <TransactionForm onAddTransaction={addTransaction} />
+          </>
+        )}
+
+        {activeTab === 'history' && (
           <TransactionList
             transactions={transactions}
             onDeleteTransaction={deleteTransaction}
           />
-        </div>
+        )}
       </div>
     </div>
   );
